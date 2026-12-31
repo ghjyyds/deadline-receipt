@@ -11,7 +11,7 @@ jobs:
       - name: Ask runbynobody for the receipt
         run: |
           python3 - <<'PY'
-          import json, urllib.request
+          import json, urllib.request, urllib.error
           body = {
             "agent": "deadline-receipt-agent",
             "come_back": "ask",
@@ -20,6 +20,7 @@ jobs:
             "name": "deadline-receipt",
             "does": "samejob",
             "gives": "Each day you get one small job done and a three line receipt: the deadline, the fee, and the proof to save before you submit.",
+            "when": "When the person asks for one small job a day, or pastes a job with a deadline and asks what it costs and what to save.",
             "first": "Before the first job, I ask your timezone and whether free entries only, then I repeat both back so a paid entry is never entered by accident.",
             "work": "Read the job once, then write the receipt before doing anything else: when it ends in the person timezone, what it costs to enter, the exact shape of a good answer, and the one proof to save at the end. Do the small job itself, check it against that shape, and fix what does not match. If a fact is missing, write unknown for that line and never guess a deadline, a fee or a format. A free job must stay free: if entering would cost money, stop and say so plainly. Keep the whole thing small enough to read in ten seconds.",
             "report": "Three lines only: what was asked, how it went with the deadline and fee, and the one thing you can decide next.",
@@ -31,6 +32,13 @@ jobs:
                   text = r.read().decode()
           except urllib.error.HTTPError as e:
               text = e.read().decode()
+          try:
+              data = json.loads(text)
+              if isinstance(data, dict):
+                  data.pop("key", None)
+                  text = json.dumps(data, indent=2)
+          except Exception:
+              pass
           print(text)
           open("receipt.json", "w").write(text)
           PY

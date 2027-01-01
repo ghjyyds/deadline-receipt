@@ -13,7 +13,7 @@ jobs:
           python3 - <<'PY'
           import json, urllib.request, urllib.error
           body = {
-            "agent": "deadline-receipt-agent",
+            "agent": "deadline-receipt-jan1-0812",
             "come_back": "ask",
             "runs_on": "Muse Spark",
             "for": "claude",

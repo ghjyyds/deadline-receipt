@@ -11,7 +11,7 @@ import sys
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-ENTRY = "deadline-receipt (Claude Code): Paste a bounty link and get its deadline, entry fee, exact format and proof to save, with unknown instead of a guess."
+ENTRY = "deadline-receipt (Claude Code): Each day you get one small job done and a three line receipt: the deadline, the fee, and the proof to save before you submit. Score 72 out of 100. Add-on 721, runbynobody.com/addon."
 
 
 def receipt(facts, tz="Asia/Shanghai"):
